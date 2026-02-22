@@ -36,7 +36,27 @@ class ProductResource extends Resource
                             ->schema([
                                 Forms\Components\Select::make('category_id')
                                     ->label('Категорія')
-                                    ->options(Category::where('is_active', true)->pluck('name', 'id'))
+                                    ->options(function () {
+                                        $options = [];
+                                        $parents = Category::whereNull('parent_id')
+                                            ->orderBy('name')
+                                            ->with(['children' => fn ($q) => $q->orderBy('name')])
+                                            ->get();
+
+                                        foreach ($parents as $parent) {
+                                            if ($parent->children->isEmpty()) {
+                                                $options[$parent->id] = $parent->name;
+                                            } else {
+                                                $group = [];
+                                                foreach ($parent->children as $child) {
+                                                    $group[$child->id] = '— ' . $child->name;
+                                                }
+                                                $options[$parent->name] = $group;
+                                            }
+                                        }
+
+                                        return $options;
+                                    })
                                     ->nullable()
                                     ->searchable(),
 
@@ -87,7 +107,7 @@ class ProductResource extends Resource
                                     ->default(true),
 
                                 Forms\Components\Toggle::make('is_featured')
-                                    ->label('На головній')
+                                    ->label('Популярний')
                                     ->default(false),
                             ])
                             ->columns(2),
@@ -133,9 +153,9 @@ class ProductResource extends Resource
                     ->searchable()
                     ->sortable(),
 
-                Tables\Columns\TextColumn::make('category.name')
-                    ->label('Категорія')
-                    ->sortable(),
+//                Tables\Columns\TextColumn::make('category.name')
+//                    ->label('Категорія')
+//                    ->sortable(),
 
                 Tables\Columns\TextColumn::make('price')
                     ->label('Ціна')
@@ -152,19 +172,39 @@ class ProductResource extends Resource
                     ->boolean(),
 
                 Tables\Columns\IconColumn::make('is_featured')
-                    ->label('На головній')
+                    ->label('Популярний')
                     ->boolean(),
             ])
             ->filters([
                 Tables\Filters\SelectFilter::make('category_id')
                     ->label('Категорія')
-                    ->options(Category::pluck('name', 'id')),
+                    ->options(function () {
+                        $options = [];
+                        $parents = Category::whereNull('parent_id')
+                            ->orderBy('name')
+                            ->with(['children' => fn ($q) => $q->orderBy('name')])
+                            ->get();
+
+                        foreach ($parents as $parent) {
+                            if ($parent->children->isEmpty()) {
+                                $options[$parent->id] = $parent->name;
+                            } else {
+                                $group = [];
+                                foreach ($parent->children as $child) {
+                                    $group[$child->id] = '— ' . $child->name;
+                                }
+                                $options[$parent->name] = $group;
+                            }
+                        }
+
+                        return $options;
+                    }),
 
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Активний'),
 
                 Tables\Filters\TernaryFilter::make('is_featured')
-                    ->label('На головній'),
+                    ->label('Популярний'),
 
                 Tables\Filters\Filter::make('low_stock')
                     ->label('Мало на складі (≤ 5)')

@@ -90,7 +90,7 @@ function CategoryCard({ category }) {
 export default function Home({ featured, categories }) {
     return (
         <ShopLayout>
-            <Head title="Rubashki Shop — Якісний одяг" />
+            <Head title="Сорочки ОПТ — Якісний одяг" />
 
             {/* Hero */}
             <section className="bg-gradient-to-br from-gray-900 to-gray-700 text-white">

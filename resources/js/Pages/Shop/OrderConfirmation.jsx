@@ -12,7 +12,7 @@ const STATUS_LABELS = {
 export default function OrderConfirmation({ order }) {
     return (
         <ShopLayout>
-            <Head title={`Замовлення #${order.id} — Rubashki Shop`} />
+            <Head title={`Замовлення #${order.id} — Сорочки ОПТ`} />
 
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 {/* Success header */}

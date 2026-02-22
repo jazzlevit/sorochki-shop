@@ -37,7 +37,7 @@ function ProductCard({ product }) {
 export default function Category({ category, products, categories }) {
     return (
         <ShopLayout>
-            <Head title={`${category.name} — Rubashki Shop`} />
+            <Head title={`${category.name} — Сорочки ОПТ`} />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 {/* Breadcrumb */}

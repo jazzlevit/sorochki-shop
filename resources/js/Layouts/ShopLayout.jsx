@@ -1,43 +1,82 @@
 import { Link, usePage } from '@inertiajs/react';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
-function CategoryDropdown({ category }) {
+function CatalogMegaMenu({ categories }) {
     const [open, setOpen] = useState(false);
+    const ref = useRef(null);
 
-    if (!category.children || category.children.length === 0) {
-        return (
-            <Link
-                href={`/shop/category/${category.slug}`}
-                className="text-gray-600 hover:text-gray-900 text-sm font-medium transition-colors"
-            >
-                {category.name}
-            </Link>
-        );
-    }
+    // Close when clicking outside
+    useEffect(() => {
+        function handleClick(e) {
+            if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+        }
+        document.addEventListener('mousedown', handleClick);
+        return () => document.removeEventListener('mousedown', handleClick);
+    }, []);
 
     return (
-        <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-            <button className="flex items-center gap-1 text-gray-600 hover:text-gray-900 text-sm font-medium transition-colors">
-                <Link href={`/shop/category/${category.slug}`}>{category.name}</Link>
-                <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+        <div ref={ref} className="relative">
+            <button
+                onClick={() => setOpen(o => !o)}
+                className={`flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                    open ? 'text-amber-600' : 'text-gray-600 hover:text-gray-900'
+                }`}
+            >
+                Каталог
+                <svg
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+                    fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"
+                >
                     <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
                 </svg>
             </button>
 
             {open && (
-                <div className="absolute top-full left-0 mt-1 w-64 bg-white rounded-lg shadow-lg border border-gray-100 py-2 z-50">
-                    {category.children.map(child => (
+                <div className="absolute top-full left-0 mt-2 bg-white rounded-xl shadow-xl border border-gray-100 z-50 p-5"
+                    style={{ minWidth: 280, maxWidth: 680, width: 'max-content' }}
+                >
+                    <div
+                        className="grid gap-x-8 gap-y-1"
+                        style={{ gridTemplateColumns: `repeat(${Math.min(categories.length, 3)}, minmax(160px, 1fr))` }}
+                    >
+                        {categories.map(cat => (
+                            <div key={cat.id} className="mb-3">
+                                <Link
+                                    href={`/shop/category/${cat.slug}`}
+                                    onClick={() => setOpen(false)}
+                                    className="block text-xs font-bold text-gray-900 uppercase tracking-wider hover:text-amber-600 transition-colors mb-1.5"
+                                >
+                                    {cat.name}
+                                </Link>
+
+                                {cat.children?.length > 0 && (
+                                    <ul className="space-y-0.5">
+                                        {cat.children.map(child => (
+                                            <li key={child.id}>
+                                                <Link
+                                                    href={`/shop/category/${child.slug}`}
+                                                    onClick={() => setOpen(false)}
+                                                    className="text-sm text-gray-500 hover:text-amber-600 transition-colors leading-relaxed"
+                                                >
+                                                    {child.name}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="border-t border-gray-100 mt-3 pt-3">
                         <Link
-                            key={child.id}
-                            href={`/shop/category/${child.slug}`}
-                            className="flex items-center gap-3 px-4 py-2 text-sm text-gray-700 hover:bg-amber-50 hover:text-amber-700 transition-colors"
+                            href="/shop"
+                            onClick={() => setOpen(false)}
+                            className="text-sm font-medium text-amber-600 hover:text-amber-700 transition-colors"
                         >
-                            {child.photo_url && (
-                                <img src={child.photo_url} alt="" className="w-8 h-8 rounded object-cover flex-shrink-0" />
-                            )}
-                            {child.name}
+                            Переглянути всі товари →
                         </Link>
-                    ))}
+                    </div>
                 </div>
             )}
         </div>
@@ -68,20 +107,24 @@ export default function ShopLayout({ children }) {
             <header className="bg-white shadow-sm sticky top-0 z-50">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="flex items-center justify-between h-16">
+
                         {/* Logo */}
                         <Link href="/" className="flex items-center gap-2 flex-shrink-0">
                             <span className="text-2xl font-bold text-gray-900 tracking-tight">Rubashki</span>
                             <span className="text-2xl font-light text-amber-500">Shop</span>
                         </Link>
 
-                        {/* Desktop Nav — category dropdowns */}
+                        {/* Desktop nav */}
                         <nav className="hidden md:flex items-center gap-6">
-                            <Link href="/shop" className="text-gray-600 hover:text-gray-900 text-sm font-medium transition-colors">
+                            <Link
+                                href="/shop"
+                                className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
+                            >
                                 Всі товари
                             </Link>
-                            {categories.map(cat => (
-                                <CategoryDropdown key={cat.id} category={cat} />
-                            ))}
+                            {categories.length > 0 && (
+                                <CatalogMegaMenu categories={categories} />
+                            )}
                         </nav>
 
                         {/* Right side */}
@@ -101,19 +144,32 @@ export default function ShopLayout({ children }) {
                             {/* Auth */}
                             {auth?.user ? (
                                 <div className="hidden md:flex items-center gap-3">
-                                    <Link href="/orders" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Мої замовлення</Link>
-                                    <Link href="/profile" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">{auth.user.name}</Link>
-                                    <Link href="/logout" method="post" as="button" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">Вийти</Link>
+                                    <Link href="/orders" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
+                                        Мої замовлення
+                                    </Link>
+                                    <Link href="/profile" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
+                                        {auth.user.name}
+                                    </Link>
+                                    <Link href="/logout" method="post" as="button" className="text-sm text-gray-500 hover:text-gray-700 transition-colors">
+                                        Вийти
+                                    </Link>
                                 </div>
                             ) : (
                                 <div className="hidden md:flex items-center gap-3">
-                                    <Link href="/login" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">Увійти</Link>
-                                    <Link href="/register" className="bg-amber-500 text-white text-sm px-4 py-2 rounded-md hover:bg-amber-600 transition-colors font-medium">Реєстрація</Link>
+                                    <Link href="/login" className="text-sm text-gray-600 hover:text-gray-900 transition-colors">
+                                        Увійти
+                                    </Link>
+                                    <Link href="/register" className="bg-amber-500 text-white text-sm px-4 py-2 rounded-md hover:bg-amber-600 transition-colors font-medium">
+                                        Реєстрація
+                                    </Link>
                                 </div>
                             )}
 
-                            {/* Mobile menu button */}
-                            <button className="md:hidden p-2 text-gray-600" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                            {/* Mobile menu toggle */}
+                            <button
+                                className="md:hidden p-2 text-gray-600"
+                                onClick={() => setMobileMenuOpen(o => !o)}
+                            >
                                 <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                                     {mobileMenuOpen
                                         ? <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -127,29 +183,45 @@ export default function ShopLayout({ children }) {
                     {/* Mobile menu */}
                     {mobileMenuOpen && (
                         <div className="md:hidden border-t border-gray-100 py-3 space-y-1">
-                            <Link href="/shop" className="block px-2 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded">Всі товари</Link>
+                            <Link
+                                href="/shop"
+                                className="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md"
+                                onClick={() => setMobileMenuOpen(false)}
+                            >
+                                Всі товари
+                            </Link>
 
                             {categories.map(cat => (
                                 <div key={cat.id}>
-                                    <button
-                                        onClick={() => setExpandedMobile(expandedMobile === cat.id ? null : cat.id)}
-                                        className="flex items-center justify-between w-full px-2 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded"
-                                    >
-                                        <Link href={`/shop/category/${cat.slug}`} onClick={e => e.stopPropagation()}>
+                                    <div className="flex items-center justify-between">
+                                        <Link
+                                            href={`/shop/category/${cat.slug}`}
+                                            className="flex-1 block px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 rounded-md"
+                                            onClick={() => setMobileMenuOpen(false)}
+                                        >
                                             {cat.name}
                                         </Link>
-                                        {cat.children.length > 0 && (
-                                            <svg className={`w-4 h-4 transition-transform ${expandedMobile === cat.id ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                                                <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
-                                            </svg>
+                                        {cat.children?.length > 0 && (
+                                            <button
+                                                onClick={() => setExpandedMobile(expandedMobile === cat.id ? null : cat.id)}
+                                                className="p-2 text-gray-400 hover:text-gray-600"
+                                            >
+                                                <svg
+                                                    className={`w-4 h-4 transition-transform ${expandedMobile === cat.id ? 'rotate-180' : ''}`}
+                                                    fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor"
+                                                >
+                                                    <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                                                </svg>
+                                            </button>
                                         )}
-                                    </button>
+                                    </div>
 
-                                    {expandedMobile === cat.id && cat.children.map(child => (
+                                    {expandedMobile === cat.id && cat.children?.map(child => (
                                         <Link
                                             key={child.id}
                                             href={`/shop/category/${child.slug}`}
-                                            className="block pl-6 px-2 py-1.5 text-sm text-gray-600 hover:bg-gray-50 rounded"
+                                            onClick={() => setMobileMenuOpen(false)}
+                                            className="block pl-7 pr-3 py-1.5 text-sm text-gray-500 hover:text-amber-600 hover:bg-amber-50 rounded-md transition-colors"
                                         >
                                             {child.name}
                                         </Link>
@@ -157,17 +229,17 @@ export default function ShopLayout({ children }) {
                                 </div>
                             ))}
 
-                            <div className="border-t border-gray-100 pt-2 mt-2">
+                            <div className="border-t border-gray-100 pt-2 mt-2 space-y-1">
                                 {auth?.user ? (
                                     <>
-                                        <Link href="/orders" className="block px-2 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded">Мої замовлення</Link>
-                                        <Link href="/profile" className="block px-2 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded">Профіль</Link>
-                                        <Link href="/logout" method="post" as="button" className="block w-full text-left px-2 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded">Вийти</Link>
+                                        <Link href="/orders" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">Мої замовлення</Link>
+                                        <Link href="/profile" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">Профіль</Link>
+                                        <Link href="/logout" method="post" as="button" className="block w-full text-left px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">Вийти</Link>
                                     </>
                                 ) : (
                                     <>
-                                        <Link href="/login" className="block px-2 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded">Увійти</Link>
-                                        <Link href="/register" className="block px-2 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded">Реєстрація</Link>
+                                        <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">Увійти</Link>
+                                        <Link href="/register" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-md">Реєстрація</Link>
                                     </>
                                 )}
                             </div>
@@ -186,14 +258,16 @@ export default function ShopLayout({ children }) {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                         <div>
-                            <h3 className="text-white font-semibold mb-3">Rubashki Shop</h3>
+                            <h3 className="text-white font-semibold mb-3">Сорочки ОПТ</h3>
                             <p className="text-sm">Якісний одяг для вашого стилю. Широкий вибір сорочок, футболок та светрів.</p>
                         </div>
                         <div>
                             <h3 className="text-white font-semibold mb-3">Каталог</h3>
                             <ul className="space-y-2 text-sm">
-                                <li><Link href="/shop" className="hover:text-white transition-colors">Усі товари</Link></li>
-                                {categories.slice(0, 4).map(cat => (
+                                <li>
+                                    <Link href="/shop" className="hover:text-white transition-colors">Усі товари</Link>
+                                </li>
+                                {categories.map(cat => (
                                     <li key={cat.id}>
                                         <Link href={`/shop/category/${cat.slug}`} className="hover:text-white transition-colors">
                                             {cat.name}
@@ -213,7 +287,7 @@ export default function ShopLayout({ children }) {
                         </div>
                     </div>
                     <div className="border-t border-gray-800 mt-8 pt-8 text-center text-sm">
-                        © {new Date().getFullYear()} Rubashki Shop. Усі права захищені.
+                        © {new Date().getFullYear()} Сорочки ОПТ. Усі права захищені.
                     </div>
                 </div>
             </footer>

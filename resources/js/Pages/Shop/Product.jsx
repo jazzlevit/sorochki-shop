@@ -36,7 +36,7 @@ export default function Product({ product, related }) {
 
     return (
         <ShopLayout>
-            <Head title={`${product.name} — Rubashki Shop`} />
+            <Head title={`${product.name} — Сорочки ОПТ`} />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 {/* Breadcrumb */}

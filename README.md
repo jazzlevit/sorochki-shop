@@ -1,4 +1,4 @@
-# Rubashki Shop
+# Сорочки ОПТ
 
 A clothing ecommerce built with Laravel 12, Inertia.js, React, and Filament. Customers browse products, add them to cart, and place orders. Admins manage the catalog and orders via a Filament panel.
 

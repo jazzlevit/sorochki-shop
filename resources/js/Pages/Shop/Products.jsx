@@ -154,7 +154,7 @@ export default function Products({ products, categories, filters }) {
 
     return (
         <ShopLayout>
-            <Head title="Каталог товарів — Rubashki Shop" />
+            <Head title="Каталог товарів — Сорочки ОПТ" />
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <h1 className="text-2xl font-bold text-gray-900 mb-6">Каталог товарів</h1>

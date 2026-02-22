@@ -18,7 +18,7 @@ export default function Checkout({ items, total_formatted, user }) {
     if (items.length === 0) {
         return (
             <ShopLayout>
-                <Head title="Оформлення замовлення — Rubashki Shop" />
+                <Head title="Оформлення замовлення — Сорочки ОПТ" />
                 <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
                     <h1 className="text-2xl font-bold text-gray-900 mb-4">Кошик порожній</h1>
                     <p className="text-gray-500 mb-6">Додайте товари перед оформленням замовлення</p>
@@ -32,7 +32,7 @@ export default function Checkout({ items, total_formatted, user }) {
 
     return (
         <ShopLayout>
-            <Head title="Оформлення замовлення — Rubashki Shop" />
+            <Head title="Оформлення замовлення — Сорочки ОПТ" />
 
             <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
                 <h1 className="text-2xl font-bold text-gray-900 mb-6">Оформлення замовлення</h1>

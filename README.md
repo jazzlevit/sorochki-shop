@@ -291,6 +291,11 @@ npm run build
 
 ---
 
-## License
+## Deploy
+```bash
+# Build for production (production doesn't have npm insalled)
+npm run build
 
-MIT
+# Git push
+git push origin main
+```

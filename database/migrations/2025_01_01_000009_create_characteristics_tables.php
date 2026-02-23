@@ -28,7 +28,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('product_id')->constrained()->cascadeOnDelete();
             $table->foreignId('characteristic_value_id')->constrained()->cascadeOnDelete();
-            $table->unique(['product_id', 'characteristic_value_id']);
+            $table->unique(['product_id', 'characteristic_value_id'], 'product_to_characteristic_values_unique');
         });
     }
 

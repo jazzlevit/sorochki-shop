@@ -94,6 +94,14 @@ class ProductResource extends Resource
                                     ->numeric()
                                     ->default(0),
 
+                                Forms\Components\TextInput::make('pack_quantity')
+                                    ->label('Кількість у пачці')
+                                    ->required()
+                                    ->integer()
+                                    ->minValue(1)
+                                    ->default(1)
+                                    ->suffix('шт'),
+
                                 Forms\Components\CheckboxList::make('sizes')
                                     ->label('Розміри')
                                     ->options([

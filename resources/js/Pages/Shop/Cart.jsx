@@ -41,6 +41,11 @@ function CartItem({ item, onQuantityChange, onRemove }) {
                 {item.size && (
                     <p className="text-xs text-gray-500 mt-0.5">Розмір: {item.size}</p>
                 )}
+                {item.product.pack_quantity > 1 && (
+                    <p className="text-xs text-amber-700 mt-0.5">
+                        Пачка {item.product.pack_quantity} шт · разом {item.quantity * item.product.pack_quantity} шт
+                    </p>
+                )}
                 <p className="text-sm font-medium text-gray-700 mt-1">{item.product.price_formatted}</p>
             </div>
 

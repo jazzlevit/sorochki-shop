@@ -115,6 +115,12 @@ export default function Product({ product, related }) {
                             <p className="text-sm text-red-600 mt-1">Немає в наявності</p>
                         )}
 
+                        {product.pack_quantity > 1 && (
+                            <p className="text-sm text-amber-700 mt-1">
+                                Пачка: <span className="font-semibold">{product.pack_quantity} шт</span>
+                            </p>
+                        )}
+
                         {/* Size selector */}
                         {product.sizes && product.sizes.length > 0 && (
                             <div className="mt-6">
@@ -144,7 +150,14 @@ export default function Product({ product, related }) {
 
                         {/* Quantity */}
                         <div className="mt-6">
-                            <span className="text-sm font-medium text-gray-900 block mb-2">Кількість</span>
+                            <div className="flex items-center justify-between mb-2">
+                                <span className="text-sm font-medium text-gray-900">Кількість пачок</span>
+                                {product.pack_quantity > 1 && (
+                                    <span className="text-sm text-amber-700">
+                                        Разом: <span className="font-semibold">{quantity * product.pack_quantity} шт</span>
+                                    </span>
+                                )}
+                            </div>
                             <div className="flex items-center gap-3">
                                 <button
                                     onClick={() => setQuantity(q => Math.max(1, q - 1))}

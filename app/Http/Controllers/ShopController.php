@@ -183,6 +183,7 @@ class ShopController extends Controller
             'price' => $product->price,
             'price_formatted' => number_format($product->price / 100, 0, '.', ' ') . ' ₴',
             'stock' => $product->stock,
+            'pack_quantity' => $product->pack_quantity ?? 1,
             'sizes' => $product->sizes ?? [],
             'is_featured' => $product->is_featured,
             'category' => $product->category ? [

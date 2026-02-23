@@ -16,6 +16,7 @@ class Product extends Model
         'description',
         'price',
         'stock',
+        'pack_quantity',
         'sizes',
         'is_active',
         'is_featured',
@@ -27,6 +28,7 @@ class Product extends Model
         'is_featured' => 'boolean',
         'price' => 'integer',
         'stock' => 'integer',
+        'pack_quantity' => 'integer',
     ];
 
     public function category(): BelongsTo

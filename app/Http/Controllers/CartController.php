@@ -27,6 +27,7 @@ class CartController extends Controller
                 'price' => $item->product->price,
                 'price_formatted' => number_format($item->product->price / 100, 0, '.', ' ') . ' ₴',
                 'stock' => $item->product->stock,
+                'pack_quantity' => $item->product->pack_quantity ?? 1,
                 'cover_image' => $item->product->images->first()
                     ? asset('storage/' . $item->product->images->first()->path)
                     : null,

@@ -91,28 +91,45 @@ class OrderController extends Controller
         $order->load('items');
 
         return Inertia::render('Shop/OrderConfirmation', [
-            'order' => [
-                'id' => $order->id,
-                'status' => $order->status,
-                'total' => $order->total,
-                'total_formatted' => number_format($order->total / 100, 0, '.', ' ') . ' ₴',
-                'customer_name' => $order->customer_name,
-                'customer_email' => $order->customer_email,
-                'customer_phone' => $order->customer_phone,
-                'shipping_address' => $order->shipping_address,
-                'notes' => $order->notes,
-                'created_at' => $order->created_at->format('d.m.Y H:i'),
-                'items' => $order->items->map(fn ($item) => [
-                    'id' => $item->id,
-                    'product_name' => $item->product_name,
-                    'product_price' => $item->product_price,
-                    'product_price_formatted' => number_format($item->product_price / 100, 0, '.', ' ') . ' ₴',
-                    'size' => $item->size,
-                    'quantity' => $item->quantity,
-                    'subtotal_formatted' => number_format($item->product_price * $item->quantity / 100, 0, '.', ' ') . ' ₴',
-                ]),
-            ],
+            'order' => $this->transformOrder($order),
         ]);
+    }
+
+    public function show(Request $request, Order $order): Response
+    {
+        abort_unless($order->user_id === $request->user()->id, 403);
+
+        $order->load('items.product');
+
+        return Inertia::render('Orders/Show', [
+            'order' => $this->transformOrder($order),
+        ]);
+    }
+
+    private function transformOrder(Order $order): array
+    {
+        return [
+            'id' => $order->id,
+            'status' => $order->status,
+            'total' => $order->total,
+            'total_formatted' => number_format($order->total / 100, 0, '.', ' ') . ' ₴',
+            'customer_name' => $order->customer_name,
+            'customer_email' => $order->customer_email,
+            'customer_phone' => $order->customer_phone,
+            'shipping_address' => $order->shipping_address,
+            'notes' => $order->notes,
+            'created_at' => $order->created_at->format('d.m.Y H:i'),
+            'items' => $order->items->map(fn ($item) => [
+                'id' => $item->id,
+                'product_slug' => $item->product?->slug,
+                'product_name' => $item->product_name,
+                'product_price' => $item->product_price,
+                'product_price_formatted' => number_format($item->product_price / 100, 0, '.', ' ') . ' ₴',
+                'size' => $item->size,
+                'quantity' => $item->quantity,
+                'subtotal_formatted' => number_format($item->product_price * $item->quantity / 100, 0, '.', ' ') . ' ₴',
+            ])->all(),
+        ];
     }
 
     public function index(Request $request): Response

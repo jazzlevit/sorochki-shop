@@ -60,8 +60,14 @@ export default function Index({ orders }) {
                                                 {order.created_at} • {order.items_count} {order.items_count === 1 ? 'товар' : 'товарів'}
                                             </p>
                                         </div>
-                                        <div className="text-right">
+                                        <div className="text-right flex flex-col items-end gap-2">
                                             <p className="font-bold text-gray-900 text-lg">{order.total_formatted}</p>
+                                            <Link
+                                                href={`/orders/${order.id}`}
+                                                className="text-sm text-amber-600 hover:text-amber-700 font-medium transition-colors"
+                                            >
+                                                Детально →
+                                            </Link>
                                         </div>
                                     </div>
                                 </div>

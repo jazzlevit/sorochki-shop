@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\ProductResource\Pages;
 use App\Models\Category;
+use App\Models\Characteristic;
 use App\Models\Product;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -78,11 +79,14 @@ class ProductResource extends Resource
                                     ->columnSpanFull(),
 
                                 Forms\Components\TextInput::make('price')
-                                    ->label('Ціна (в копійках)')
+                                    ->label('Ціна')
                                     ->required()
                                     ->numeric()
-                                    ->suffix('коп.')
-                                    ->helperText('Наприклад, 149900 = 1499.00 грн'),
+                                    ->suffix('₴')
+                                    ->step(0.01)
+                                    ->minValue(0)
+                                    ->formatStateUsing(fn ($state) => $state ? round($state / 100, 2) : null)
+                                    ->dehydrateStateUsing(fn ($state) => $state ? (int) round((float) $state * 100) : 0),
 
                                 Forms\Components\TextInput::make('stock')
                                     ->label('Залишок')
@@ -133,6 +137,22 @@ class ProductResource extends Resource
                                     ->orderColumn('sort_order')
                                     ->label('Зображення продукту'),
                             ]),
+
+                        Forms\Components\Tabs\Tab::make('Характеристики')
+                            ->schema(function () {
+                                return Characteristic::with('values')
+                                    ->orderBy('sort_order')
+                                    ->get()
+                                    ->map(fn (Characteristic $char) =>
+                                        Forms\Components\CheckboxList::make('char_' . $char->key)
+                                            ->label($char->label)
+                                            ->options($char->values->sortBy('sort_order')->pluck('value', 'id'))
+                                            ->columns(4)
+                                            ->gridDirection('row')
+                                            ->dehydrated(false)
+                                    )
+                                    ->toArray();
+                            }),
                     ])
                     ->columnSpanFull(),
             ]);

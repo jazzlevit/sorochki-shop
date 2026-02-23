@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Characteristic;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -56,14 +57,28 @@ class ShopController extends Controller
             }
         }
 
+        // Characteristic filters: ?chars[color]=1,5&chars[brand]=2
+        if ($request->filled('chars')) {
+            foreach ((array) $request->chars as $key => $valueIds) {
+                $ids = array_filter(explode(',', (string) $valueIds));
+                if ($ids) {
+                    $query->whereHas('characteristicValues', function ($q) use ($ids) {
+                        $q->whereIn('characteristic_values.id', $ids);
+                    });
+                }
+            }
+        }
+
         $products = $query->latest()->paginate(12)->withQueryString();
 
-        $categories = $this->getNavCategories();
+        $characteristics = $this->getFilterCharacteristics();
+        $categories      = $this->getNavCategories();
 
         return Inertia::render('Shop/Products', [
-            'products' => $products->through(fn ($p) => $this->transformProduct($p)),
-            'categories' => $categories,
-            'filters' => $request->only(['category', 'min_price', 'max_price', 'sizes']),
+            'products'        => $products->through(fn ($p) => $this->transformProduct($p)),
+            'categories'      => $categories,
+            'characteristics' => $characteristics,
+            'filters'         => $request->only(['category', 'min_price', 'max_price', 'sizes', 'chars']),
         ]);
     }
 
@@ -101,7 +116,7 @@ class ShopController extends Controller
     {
         abort_unless($product->is_active, 404);
 
-        $product->load(['category.parent', 'images']);
+        $product->load(['category.parent', 'images', 'characteristicValues.characteristic']);
 
         $related = Product::with(['images'])
             ->where('is_active', true)
@@ -188,6 +203,34 @@ class ShopController extends Controller
             'cover_image' => $product->images->first()
                 ? asset('storage/' . $product->images->first()->path)
                 : null,
+            'characteristics' => $product->relationLoaded('characteristicValues')
+                ? $product->characteristicValues
+                    ->groupBy(fn ($v) => $v->characteristic->label)
+                    ->map(fn ($vals, $label) => [
+                        'label'  => $label,
+                        'values' => $vals->pluck('value')->all(),
+                    ])->values()->all()
+                : [],
         ];
+    }
+
+    /**
+     * All characteristics with their values, for the sidebar filter.
+     */
+    private function getFilterCharacteristics(): array
+    {
+        return Characteristic::with(['values' => fn ($q) => $q->orderBy('sort_order')->orderBy('value')])
+            ->orderBy('sort_order')
+            ->get()
+            ->map(fn ($char) => [
+                'id'     => $char->id,
+                'key'    => $char->key,
+                'label'  => $char->label,
+                'values' => $char->values->map(fn ($v) => [
+                    'id'    => $v->id,
+                    'value' => $v->value,
+                ])->values()->all(),
+            ])
+            ->all();
     }
 }

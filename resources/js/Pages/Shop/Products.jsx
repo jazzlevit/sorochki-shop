@@ -2,6 +2,56 @@ import ShopLayout from '@/Layouts/ShopLayout';
 import { Head, Link, router } from '@inertiajs/react';
 import { useState } from 'react';
 
+// Parse chars from URL: { color: '1,5' } → { color: [1, 5] }
+function parseChars(chars) {
+    if (!chars) return {};
+    const result = {};
+    Object.entries(chars).forEach(([key, val]) => {
+        result[key] = val ? val.toString().split(',').filter(Boolean).map(Number) : [];
+    });
+    return result;
+}
+
+function CharacteristicFilter({ characteristic, selectedIds, onToggle }) {
+    const [expanded, setExpanded] = useState(false);
+    const count = selectedIds.length;
+
+    return (
+        <div className="border-t border-gray-100 pt-2 mt-2 first:border-t-0 first:pt-0 first:mt-0">
+            <button
+                onClick={() => setExpanded(e => !e)}
+                className="w-full flex items-center justify-between py-1"
+            >
+                <span className={`text-sm font-medium flex items-center gap-1.5 ${count > 0 ? 'text-amber-700' : 'text-gray-700'}`}>
+                    {characteristic.label}
+                    {count > 0 && (
+                        <span className="text-xs bg-amber-100 text-amber-700 rounded-full px-1.5 py-0.5 leading-none">{count}</span>
+                    )}
+                </span>
+                <svg className={`w-3.5 h-3.5 text-gray-400 transition-transform flex-shrink-0 ${expanded ? 'rotate-180' : ''}`} fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                </svg>
+            </button>
+
+            {expanded && (
+                <div className="mt-1.5 space-y-1 pl-1 pb-1">
+                    {characteristic.values.map(val => (
+                        <label key={val.id} className="flex items-center gap-2 cursor-pointer group">
+                            <input
+                                type="checkbox"
+                                checked={selectedIds.includes(val.id)}
+                                onChange={() => onToggle(val.id)}
+                                className="rounded border-gray-300 text-amber-500 focus:ring-amber-500 focus:ring-offset-0 h-3.5 w-3.5"
+                            />
+                            <span className="text-sm text-gray-600 group-hover:text-gray-900">{val.value}</span>
+                        </label>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
+
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL'];
 
 function ProductCard({ product }) {
@@ -114,12 +164,13 @@ function CategorySidebar({ categories, activeSlug, onCategoryChange }) {
     );
 }
 
-export default function Products({ products, categories, filters }) {
+export default function Products({ products, categories, characteristics = [], filters }) {
     const [localFilters, setLocalFilters] = useState({
         category: filters.category || '',
         min_price: filters.min_price || '',
         max_price: filters.max_price || '',
         sizes: filters.sizes || [],
+        chars: parseChars(filters.chars),
     });
 
     const applyFilters = (overrides = {}) => {
@@ -129,6 +180,11 @@ export default function Products({ products, categories, filters }) {
         if (merged.min_price) params.min_price = merged.min_price;
         if (merged.max_price) params.max_price = merged.max_price;
         if (merged.sizes?.length > 0) params.sizes = merged.sizes;
+        const charsParams = {};
+        Object.entries(merged.chars || {}).forEach(([key, ids]) => {
+            if (ids.length > 0) charsParams[key] = ids.join(',');
+        });
+        if (Object.keys(charsParams).length > 0) params.chars = charsParams;
         router.get('/shop', params);
     };
 
@@ -139,7 +195,7 @@ export default function Products({ products, categories, filters }) {
     };
 
     const resetFilters = () => {
-        setLocalFilters({ category: '', min_price: '', max_price: '', sizes: [] });
+        setLocalFilters({ category: '', min_price: '', max_price: '', sizes: [], chars: {} });
         router.get('/shop');
     };
 
@@ -150,6 +206,21 @@ export default function Products({ products, categories, filters }) {
                 ? prev.sizes.filter(s => s !== size)
                 : [...prev.sizes, size],
         }));
+    };
+
+    const toggleChar = (charKey, valueId) => {
+        setLocalFilters(prev => {
+            const current = prev.chars[charKey] || [];
+            return {
+                ...prev,
+                chars: {
+                    ...prev.chars,
+                    [charKey]: current.includes(valueId)
+                        ? current.filter(id => id !== valueId)
+                        : [...current, valueId],
+                },
+            };
+        });
     };
 
     return (
@@ -210,6 +281,22 @@ export default function Products({ products, categories, filters }) {
                                     ))}
                                 </div>
                             </div>
+
+                            {characteristics.length > 0 && (
+                                <div>
+                                    <h2 className="font-semibold text-gray-900 mb-2">Характеристики</h2>
+                                    <div className="space-y-0">
+                                        {characteristics.map(char => (
+                                            <CharacteristicFilter
+                                                key={char.key}
+                                                characteristic={char}
+                                                selectedIds={localFilters.chars[char.key] || []}
+                                                onToggle={(id) => toggleChar(char.key, id)}
+                                            />
+                                        ))}
+                                    </div>
+                                </div>
+                            )}
 
                             <div className="flex gap-2 pt-2">
                                 <button

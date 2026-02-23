@@ -197,8 +197,24 @@ export default function Product({ product, related }) {
                                 <div dangerouslySetInnerHTML={{ __html: product.description }} />
                             </div>
                         )}
+
                     </div>
                 </div>
+
+                {/* Characteristics */}
+                {product.characteristics && product.characteristics.length > 0 && (
+                    <div className="mt-12 bg-white rounded-lg shadow-sm p-6">
+                        <h2 className="text-lg font-bold text-gray-900 mb-4">Характеристики</h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12">
+                            {product.characteristics.map((char, i) => (
+                                <div key={i} className="flex justify-between py-2.5 border-b border-gray-100">
+                                    <span className="text-sm text-gray-500">{char.label}</span>
+                                    <span className="text-sm font-medium text-gray-900 text-right ml-4">{char.values.join(', ')}</span>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 {/* Related products */}
                 {related.length > 0 && (

@@ -27,17 +27,17 @@ class CharacteristicResource extends Resource
 
     // Fixed characteristic keys from the spec
     public const KEYS = [
-        'brand'        => 'Виробник',
-        'country'      => 'Країна виробник',
+        'brand' => 'Виробник',
+        'country' => 'Країна виробник',
         'product_type' => 'Вид виробу',
-        'fit'          => 'Силует',
-        'collar_type'  => 'Фасон вирізу горловини',
-        'sleeve_type'  => 'Тип сорочкового коміра',
-        'closure'      => 'Застібка',
-        'fabric_type'  => 'Тип тканини',
-        'style'        => 'Стиль',
-        'color'        => 'Колір',
-        'pattern'      => 'Візерунки і принти',
+        'fit' => 'Силует',
+        'collar_type' => 'Фасон вирізу горловини',
+        'sleeve_type' => 'Тип сорочкового коміра',
+        'closure' => 'Застібка',
+        'fabric_type' => 'Тип тканини',
+        'style' => 'Стиль',
+        'color' => 'Колір',
+        'pattern' => 'Візерунки і принти',
     ];
 
     public static function form(Form $form): Form
@@ -112,9 +112,9 @@ class CharacteristicResource extends Resource
     public static function getPages(): array
     {
         return [
-            'index'  => Pages\ListCharacteristics::route('/'),
+            'index' => Pages\ListCharacteristics::route('/'),
             'create' => Pages\CreateCharacteristic::route('/create'),
-            'edit'   => Pages\EditCharacteristic::route('/{record}/edit'),
+            'edit' => Pages\EditCharacteristic::route('/{record}/edit'),
         ];
     }
 }

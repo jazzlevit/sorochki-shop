@@ -45,7 +45,7 @@ class OrderController extends Controller
             ]);
 
             foreach ($items as $item) {
-                if (!$item->product || !$item->product->is_active) {
+                if (! $item->product || ! $item->product->is_active) {
                     continue;
                 }
 
@@ -70,7 +70,7 @@ class OrderController extends Controller
             return $order;
         });
 
-        if (!$request->user()) {
+        if (! $request->user()) {
             $request->session()->put('last_order_email', $validated['customer_email']);
         }
 
@@ -112,7 +112,7 @@ class OrderController extends Controller
             'id' => $order->id,
             'status' => $order->status,
             'total' => $order->total,
-            'total_formatted' => number_format($order->total / 100, 0, '.', ' ') . ' ₴',
+            'total_formatted' => number_format($order->total / 100, 0, '.', ' ').' ₴',
             'customer_name' => $order->customer_name,
             'customer_email' => $order->customer_email,
             'customer_phone' => $order->customer_phone,
@@ -124,10 +124,10 @@ class OrderController extends Controller
                 'product_slug' => $item->product?->slug,
                 'product_name' => $item->product_name,
                 'product_price' => $item->product_price,
-                'product_price_formatted' => number_format($item->product_price / 100, 0, '.', ' ') . ' ₴',
+                'product_price_formatted' => number_format($item->product_price / 100, 0, '.', ' ').' ₴',
                 'size' => $item->size,
                 'quantity' => $item->quantity,
-                'subtotal_formatted' => number_format($item->product_price * $item->quantity / 100, 0, '.', ' ') . ' ₴',
+                'subtotal_formatted' => number_format($item->product_price * $item->quantity / 100, 0, '.', ' ').' ₴',
             ])->all(),
         ];
     }
@@ -152,7 +152,7 @@ class OrderController extends Controller
                     default => $order->status,
                 },
                 'total' => $order->total,
-                'total_formatted' => number_format($order->total / 100, 0, '.', ' ') . ' ₴',
+                'total_formatted' => number_format($order->total / 100, 0, '.', ' ').' ₴',
                 'items_count' => $order->items_count,
                 'created_at' => $order->created_at->format('d.m.Y H:i'),
             ]),

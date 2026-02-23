@@ -12,7 +12,7 @@ class LatestOrdersWidget extends BaseWidget
 {
     protected static ?int $sort = 2;
 
-    protected int | string | array $columnSpan = 'full';
+    protected int|string|array $columnSpan = 'full';
 
     public function table(Table $table): Table
     {
@@ -45,7 +45,7 @@ class LatestOrdersWidget extends BaseWidget
 
                 Tables\Columns\TextColumn::make('total')
                     ->label('Сума')
-                    ->formatStateUsing(fn (int $state): string => number_format($state / 100, 2) . ' ₴'),
+                    ->formatStateUsing(fn (int $state): string => number_format($state / 100, 2).' ₴'),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Дата')

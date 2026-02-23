@@ -27,7 +27,7 @@ class EditProduct extends EditRecord
         $this->record->load('characteristicValues.characteristic');
 
         foreach ($this->record->characteristicValues->groupBy('characteristic.key') as $key => $values) {
-            $data['char_' . $key] = $values->pluck('id')->map(fn ($id) => (string) $id)->toArray();
+            $data['char_'.$key] = $values->pluck('id')->map(fn ($id) => (string) $id)->toArray();
         }
 
         return $data;

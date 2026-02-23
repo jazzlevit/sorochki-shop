@@ -62,11 +62,12 @@ class Product extends Model
     public function getCoverImageAttribute(): ?string
     {
         $image = $this->images->first();
+
         return $image ? $image->path : null;
     }
 
     public function getPriceFormattedAttribute(): string
     {
-        return number_format($this->price / 100, 2) . ' UAH';
+        return number_format($this->price / 100, 2).' UAH';
     }
 }

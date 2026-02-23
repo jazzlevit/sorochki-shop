@@ -72,13 +72,13 @@ class ShopController extends Controller
         $products = $query->latest()->paginate(12)->withQueryString();
 
         $characteristics = $this->getFilterCharacteristics();
-        $categories      = $this->getNavCategories();
+        $categories = $this->getNavCategories();
 
         return Inertia::render('Shop/Products', [
-            'products'        => $products->through(fn ($p) => $this->transformProduct($p)),
-            'categories'      => $categories,
+            'products' => $products->through(fn ($p) => $this->transformProduct($p)),
+            'categories' => $categories,
             'characteristics' => $characteristics,
-            'filters'         => $request->only(['category', 'min_price', 'max_price', 'sizes', 'chars']),
+            'filters' => $request->only(['category', 'min_price', 'max_price', 'sizes', 'chars']),
         ]);
     }
 
@@ -155,7 +155,7 @@ class ShopController extends Controller
             'name' => $category->name,
             'slug' => $category->slug,
             'description' => $category->description,
-            'photo_url' => $category->photo ? asset('storage/' . $category->photo) : null,
+            'photo_url' => $category->photo ? asset('storage/'.$category->photo) : null,
             'parent_id' => $category->parent_id,
             'parent' => $category->parent ? [
                 'id' => $category->parent->id,
@@ -167,7 +167,7 @@ class ShopController extends Controller
                     'id' => $c->id,
                     'name' => $c->name,
                     'slug' => $c->slug,
-                    'photo_url' => $c->photo ? asset('storage/' . $c->photo) : null,
+                    'photo_url' => $c->photo ? asset('storage/'.$c->photo) : null,
                 ])->values()->all()
                 : [],
         ];
@@ -181,7 +181,7 @@ class ShopController extends Controller
             'slug' => $product->slug,
             'description' => $product->description,
             'price' => $product->price,
-            'price_formatted' => number_format($product->price / 100, 0, '.', ' ') . ' ₴',
+            'price_formatted' => number_format($product->price / 100, 0, '.', ' ').' ₴',
             'stock' => $product->stock,
             'pack_quantity' => $product->pack_quantity ?? 1,
             'sizes' => $product->sizes ?? [],
@@ -198,17 +198,17 @@ class ShopController extends Controller
             ] : null,
             'images' => $product->images->map(fn ($img) => [
                 'id' => $img->id,
-                'url' => asset('storage/' . $img->path),
+                'url' => asset('storage/'.$img->path),
                 'sort_order' => $img->sort_order,
             ])->values()->all(),
             'cover_image' => $product->images->first()
-                ? asset('storage/' . $product->images->first()->path)
+                ? asset('storage/'.$product->images->first()->path)
                 : null,
             'characteristics' => $product->relationLoaded('characteristicValues')
                 ? $product->characteristicValues
                     ->groupBy(fn ($v) => $v->characteristic->label)
                     ->map(fn ($vals, $label) => [
-                        'label'  => $label,
+                        'label' => $label,
                         'values' => $vals->pluck('value')->all(),
                     ])->values()->all()
                 : [],
@@ -224,11 +224,11 @@ class ShopController extends Controller
             ->orderBy('sort_order')
             ->get()
             ->map(fn ($char) => [
-                'id'     => $char->id,
-                'key'    => $char->key,
-                'label'  => $char->label,
+                'id' => $char->id,
+                'key' => $char->key,
+                'label' => $char->label,
                 'values' => $char->values->map(fn ($v) => [
-                    'id'    => $v->id,
+                    'id' => $v->id,
                     'value' => $v->value,
                 ])->values()->all(),
             ])

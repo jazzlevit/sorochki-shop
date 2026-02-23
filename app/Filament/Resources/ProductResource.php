@@ -50,7 +50,7 @@ class ProductResource extends Resource
                                             } else {
                                                 $group = [];
                                                 foreach ($parent->children as $child) {
-                                                    $group[$child->id] = '— ' . $child->name;
+                                                    $group[$child->id] = '— '.$child->name;
                                                 }
                                                 $options[$parent->name] = $group;
                                             }
@@ -167,13 +167,12 @@ class ProductResource extends Resource
                                 return Characteristic::with('values')
                                     ->orderBy('sort_order')
                                     ->get()
-                                    ->map(fn (Characteristic $char) =>
-                                        Forms\Components\CheckboxList::make('char_' . $char->key)
-                                            ->label($char->label)
-                                            ->options($char->values->sortBy('sort_order')->pluck('value', 'id'))
-                                            ->columns(4)
-                                            ->gridDirection('row')
-                                            ->dehydrated(false)
+                                    ->map(fn (Characteristic $char) => Forms\Components\CheckboxList::make('char_'.$char->key)
+                                        ->label($char->label)
+                                        ->options($char->values->sortBy('sort_order')->pluck('value', 'id'))
+                                        ->columns(4)
+                                        ->gridDirection('row')
+                                        ->dehydrated(false)
                                     )
                                     ->toArray();
                             }),
@@ -197,13 +196,13 @@ class ProductResource extends Resource
                     ->searchable()
                     ->sortable(),
 
-//                Tables\Columns\TextColumn::make('category.name')
-//                    ->label('Категорія')
-//                    ->sortable(),
+                //                Tables\Columns\TextColumn::make('category.name')
+                //                    ->label('Категорія')
+                //                    ->sortable(),
 
                 Tables\Columns\TextColumn::make('price')
                     ->label('Ціна')
-                    ->formatStateUsing(fn (int $state): string => number_format($state / 100, 2) . ' ₴')
+                    ->formatStateUsing(fn (int $state): string => number_format($state / 100, 2).' ₴')
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('stock')
@@ -235,7 +234,7 @@ class ProductResource extends Resource
                             } else {
                                 $group = [];
                                 foreach ($parent->children as $child) {
-                                    $group[$child->id] = '— ' . $child->name;
+                                    $group[$child->id] = '— '.$child->name;
                                 }
                                 $options[$parent->name] = $group;
                             }

@@ -92,15 +92,14 @@ class CategoryResource extends Resource
                     ->searchable()
                     ->description(fn (Category $record): ?string => $record->parent?->name),
 
-//                Tables\Columns\TextColumn::make('parent.name')
-//                    ->label('Батьківська')
-//                    ->placeholder('—')
-//                    ->sortable(),
+                //                Tables\Columns\TextColumn::make('parent.name')
+                //                    ->label('Батьківська')
+                //                    ->placeholder('—')
+                //                    ->sortable(),
 
                 Tables\Columns\IconColumn::make('is_active')
                     ->label('Активна')
                     ->boolean(),
-
 
                 Tables\Columns\TextColumn::make('products_count')
                     ->label('Продуктів')
@@ -114,10 +113,10 @@ class CategoryResource extends Resource
                     ->label('Порядок')
                     ->sortable(),
 
-//                Tables\Columns\TextColumn::make('created_at')
-//                    ->label('Створено')
-//                    ->dateTime('d.m.Y')
-//                    ->sortable(),
+                //                Tables\Columns\TextColumn::make('created_at')
+                //                    ->label('Створено')
+                //                    ->dateTime('d.m.Y')
+                //                    ->sortable(),
             ])
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')

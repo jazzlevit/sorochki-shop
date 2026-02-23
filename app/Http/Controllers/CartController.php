@@ -25,16 +25,16 @@ class CartController extends Controller
                 'name' => $item->product->name,
                 'slug' => $item->product->slug,
                 'price' => $item->product->price,
-                'price_formatted' => number_format($item->product->price / 100, 0, '.', ' ') . ' ₴',
+                'price_formatted' => number_format($item->product->price / 100, 0, '.', ' ').' ₴',
                 'stock' => $item->product->stock,
                 'pack_quantity' => $item->product->pack_quantity ?? 1,
                 'cover_image' => $item->product->images->first()
-                    ? asset('storage/' . $item->product->images->first()->path)
+                    ? asset('storage/'.$item->product->images->first()->path)
                     : null,
             ] : null,
             'subtotal' => $item->product ? $item->product->price * $item->quantity : 0,
             'subtotal_formatted' => $item->product
-                ? number_format($item->product->price * $item->quantity / 100, 0, '.', ' ') . ' ₴'
+                ? number_format($item->product->price * $item->quantity / 100, 0, '.', ' ').' ₴'
                 : '0 ₴',
         ]);
 
@@ -43,7 +43,7 @@ class CartController extends Controller
         return Inertia::render('Shop/Cart', [
             'items' => $items,
             'total' => $total,
-            'total_formatted' => number_format($total / 100, 0, '.', ' ') . ' ₴',
+            'total_formatted' => number_format($total / 100, 0, '.', ' ').' ₴',
         ]);
     }
 
@@ -57,7 +57,7 @@ class CartController extends Controller
 
         $product = Product::findOrFail($validated['product_id']);
 
-        if (!$product->is_active || $product->stock <= 0) {
+        if (! $product->is_active || $product->stock <= 0) {
             return back()->with('error', 'Цей товар недоступний');
         }
 

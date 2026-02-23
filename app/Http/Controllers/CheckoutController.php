@@ -33,14 +33,14 @@ class CheckoutController extends Controller
                 'id' => $item->product->id,
                 'name' => $item->product->name,
                 'price' => $item->product->price,
-                'price_formatted' => number_format($item->product->price / 100, 0, '.', ' ') . ' ₴',
+                'price_formatted' => number_format($item->product->price / 100, 0, '.', ' ').' ₴',
                 'cover_image' => $item->product->images->first()
-                    ? asset('storage/' . $item->product->images->first()->path)
+                    ? asset('storage/'.$item->product->images->first()->path)
                     : null,
             ] : null,
             'subtotal' => $item->product ? $item->product->price * $item->quantity : 0,
             'subtotal_formatted' => $item->product
-                ? number_format($item->product->price * $item->quantity / 100, 0, '.', ' ') . ' ₴'
+                ? number_format($item->product->price * $item->quantity / 100, 0, '.', ' ').' ₴'
                 : '0 ₴',
         ]);
 
@@ -49,7 +49,7 @@ class CheckoutController extends Controller
         return Inertia::render('Shop/Checkout', [
             'items' => $transformedItems,
             'total' => $total,
-            'total_formatted' => number_format($total / 100, 0, '.', ' ') . ' ₴',
+            'total_formatted' => number_format($total / 100, 0, '.', ' ').' ₴',
             'user' => $request->user() ? [
                 'name' => $request->user()->name,
                 'email' => $request->user()->email,

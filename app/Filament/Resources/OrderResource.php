@@ -6,11 +6,11 @@ use App\Filament\Resources\OrderResource\Pages;
 use App\Models\Order;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Infolists;
+use Filament\Infolists\Infolist;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Filament\Infolists;
-use Filament\Infolists\Infolist;
 
 class OrderResource extends Resource
 {
@@ -74,7 +74,7 @@ class OrderResource extends Resource
 
                         Infolists\Components\TextEntry::make('total')
                             ->label('Сума')
-                            ->formatStateUsing(fn (int $state): string => number_format($state / 100, 2) . ' ₴'),
+                            ->formatStateUsing(fn (int $state): string => number_format($state / 100, 2).' ₴'),
 
                         Infolists\Components\TextEntry::make('created_at')
                             ->label('Дата')
@@ -119,11 +119,11 @@ class OrderResource extends Resource
 
                                 Infolists\Components\TextEntry::make('product_price')
                                     ->label('Ціна')
-                                    ->formatStateUsing(fn (int $state): string => number_format($state / 100, 2) . ' ₴'),
+                                    ->formatStateUsing(fn (int $state): string => number_format($state / 100, 2).' ₴'),
 
                                 Infolists\Components\TextEntry::make('subtotal')
                                     ->label('Підсумок')
-                                    ->formatStateUsing(fn (mixed $state, $record): string => number_format($record->product_price * $record->quantity / 100, 2) . ' ₴'),
+                                    ->formatStateUsing(fn (mixed $state, $record): string => number_format($record->product_price * $record->quantity / 100, 2).' ₴'),
                             ])
                             ->columns(5),
                     ]),
@@ -166,7 +166,7 @@ class OrderResource extends Resource
 
                 Tables\Columns\TextColumn::make('total')
                     ->label('Сума')
-                    ->formatStateUsing(fn (int $state): string => number_format($state / 100, 2) . ' ₴')
+                    ->formatStateUsing(fn (int $state): string => number_format($state / 100, 2).' ₴')
                     ->sortable(),
 
                 Tables\Columns\TextColumn::make('items_count')

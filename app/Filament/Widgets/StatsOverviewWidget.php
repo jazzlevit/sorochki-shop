@@ -25,7 +25,7 @@ class StatsOverviewWidget extends BaseWidget
                 ->color('success')
                 ->icon('heroicon-o-shopping-cart'),
 
-            Stat::make('Виручка за місяць', number_format($revenueMonth / 100, 2) . ' ₴')
+            Stat::make('Виручка за місяць', number_format($revenueMonth / 100, 2).' ₴')
                 ->description('Поточний місяць (без скасованих)')
                 ->color('primary')
                 ->icon('heroicon-o-banknotes'),

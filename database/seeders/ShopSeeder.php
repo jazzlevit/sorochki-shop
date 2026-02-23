@@ -46,7 +46,7 @@ class ShopSeeder extends Seeder
         $parentSweatshirts = Category::create([
             'name' => 'Чоловічі батники, кофти та светри',
             'slug' => 'cholivichi-batnyky-kofty-svetry',
-            'description' => "Чоловічі батники, кофти та светри",
+            'description' => 'Чоловічі батники, кофти та светри',
             'sort_order' => 5,
         ]);
 
@@ -65,226 +65,226 @@ class ShopSeeder extends Seeder
         ]);
 
         // ── Subcategories from the JSON list ─────────────────────────────
-            $longSub1 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Приталена сорочка з коміром стійка',
-                'slug' => 'pritalena-sorochka-z-komirm-stiyka',
-                'description' => '',
-                'sort_order' => 1,
-            ]);
-            $longSub2 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Однотонні приталені сорочки з коміром',
-                'slug' => 'odnotonni-pritaleni-sorochky-z-komirm',
-                'description' => '',
-                'sort_order' => 2,
-            ]);
-            $longSub3 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Сорочки класичного крою',
-                'slug' => 'sorochky-klassichnoho-kroju',
-                'description' => '',
-                'sort_order' => 3,
-            ]);
-            $longSub4 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Приталена сорочка в клітку',
-                'slug' => 'pritalena-sorochka-v-klitku',
-                'description' => '',
-                'sort_order' => 4,
-            ]);
-            $longSub5 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Сорочки чоловічі батальні (велетні)',
-                'slug' => 'sorochky-cholovichy-bataltni',
-                'description' => '',
-                'sort_order' => 5,
-            ]);
-            $longSub6 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Сорочки батальні в клітку',
-                'slug' => 'sorochky-batalni-v-klitku',
-                'description' => '',
-                'sort_order' => 6,
-            ]);
-            $longSub7 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Супербатальні сорочки з довгим рукавом',
-                'slug' => 'superbatalni-sorochky-z-dovhym-rukavom',
-                'description' => '',
-                'sort_order' => 7,
-            ]);
-            $longSub8 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Приталена сорочка білого кольору та кольору айворі',
-                'slug' => 'pritalena-sorochka-bilogo-kolyru-ta-kolyru-ayvory',
-                'description' => '',
-                'sort_order' => 8,
-            ]);
-            $longSub9 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Чоловічі джинсові сорочки',
-                'slug' => 'cholovichi-dzhynsovii-sorochky',
-                'description' => '',
-                'sort_order' => 9,
-            ]);
-            $longSub10 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Сорочки з довгим рукавом - 100 % котон /льон',
-                'slug' => 'sorochky-z-dovhym-rukavom-100-koton-lion',
-                'description' => '',
-                'sort_order' => 10,
-            ]);
-            $longSub11 = Category::create([
-                'parent_id' => $parentLongShirts->id,
-                'name' => 'Чоловіча вишиванка з довгим рукавом',
-                'slug' => 'cholovichya-vyshivanka-z-dovhym-rukavom',
-                'description' => '',
-                'sort_order' => 11,
-            ]);
+        $longSub1 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Приталена сорочка з коміром стійка',
+            'slug' => 'pritalena-sorochka-z-komirm-stiyka',
+            'description' => '',
+            'sort_order' => 1,
+        ]);
+        $longSub2 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Однотонні приталені сорочки з коміром',
+            'slug' => 'odnotonni-pritaleni-sorochky-z-komirm',
+            'description' => '',
+            'sort_order' => 2,
+        ]);
+        $longSub3 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Сорочки класичного крою',
+            'slug' => 'sorochky-klassichnoho-kroju',
+            'description' => '',
+            'sort_order' => 3,
+        ]);
+        $longSub4 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Приталена сорочка в клітку',
+            'slug' => 'pritalena-sorochka-v-klitku',
+            'description' => '',
+            'sort_order' => 4,
+        ]);
+        $longSub5 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Сорочки чоловічі батальні (велетні)',
+            'slug' => 'sorochky-cholovichy-bataltni',
+            'description' => '',
+            'sort_order' => 5,
+        ]);
+        $longSub6 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Сорочки батальні в клітку',
+            'slug' => 'sorochky-batalni-v-klitku',
+            'description' => '',
+            'sort_order' => 6,
+        ]);
+        $longSub7 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Супербатальні сорочки з довгим рукавом',
+            'slug' => 'superbatalni-sorochky-z-dovhym-rukavom',
+            'description' => '',
+            'sort_order' => 7,
+        ]);
+        $longSub8 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Приталена сорочка білого кольору та кольору айворі',
+            'slug' => 'pritalena-sorochka-bilogo-kolyru-ta-kolyru-ayvory',
+            'description' => '',
+            'sort_order' => 8,
+        ]);
+        $longSub9 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Чоловічі джинсові сорочки',
+            'slug' => 'cholovichi-dzhynsovii-sorochky',
+            'description' => '',
+            'sort_order' => 9,
+        ]);
+        $longSub10 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Сорочки з довгим рукавом - 100 % котон /льон',
+            'slug' => 'sorochky-z-dovhym-rukavom-100-koton-lion',
+            'description' => '',
+            'sort_order' => 10,
+        ]);
+        $longSub11 = Category::create([
+            'parent_id' => $parentLongShirts->id,
+            'name' => 'Чоловіча вишиванка з довгим рукавом',
+            'slug' => 'cholovichya-vyshivanka-z-dovhym-rukavom',
+            'description' => '',
+            'sort_order' => 11,
+        ]);
 
-            Category::create([
-                'parent_id' => $parentShortShirts->id,
-                'name' => 'Стрейчеві приталені сорочки з коротким рукавом на комір',
-                'slug' => 'strejchevi-pritaleni-sorochky-z-korotkym-rukavom-na-komir',
-                'description' => '',
-                'sort_order' => 1,
-            ]);
-            Category::create([
-                'parent_id' => $parentShortShirts->id,
-                'name' => 'Приталена сорочка з коротким рукавом, стійка',
-                'slug' => 'pritalena-sorochka-z-korotkym-rukavom-stiyka',
-                'description' => '',
-                'sort_order' => 2,
-            ]);
-            Category::create([
-                'parent_id' => $parentShortShirts->id,
-                'name' => 'Сорочка класичного крою з коротким рукавом',
-                'slug' => 'sorochka-klassichnoho-kroju-z-korotkym-rukavom',
-                'description' => '',
-                'sort_order' => 3,
-            ]);
-            Category::create([
-                'parent_id' => $parentShortShirts->id,
-                'name' => 'Сорочка з коротким рукавом БАТАЛ',
-                'slug' => 'sorochka-z-korotkym-rukavom-batal',
-                'description' => '',
-                'sort_order' => 4,
-            ]);
-            Category::create([
-                'parent_id' => $parentShortShirts->id,
-                'name' => 'Супербатальна сорочка з коротким рукавом',
-                'slug' => 'superbatalyna-sorochka-z-korotkym-rukavom',
-                'description' => '',
-                'sort_order' => 5,
-            ]);
-            Category::create([
-                'parent_id' => $parentShortShirts->id,
-                'name' => 'Однотонна, біла та комбінована сорочка з коротким рукавом',
-                'slug' => 'odnotonna-bila-ta-kombinyovana-sorochka-z-korotkym-rukavom',
-                'description' => '',
-                'sort_order' => 6,
-            ]);
-            Category::create([
-                'parent_id' => $parentShortShirts->id,
-                'name' => 'Сорочки у клітинку з коротким рукавом',
-                'slug' => 'sorochky-u-klitnku-z-korotkym-rukavom',
-                'description' => '',
-                'sort_order' => 7,
-            ]);
-            Category::create([
-                'parent_id' => $parentShortShirts->id,
-                'name' => 'Джинсова сорочка з коротким рукавом',
-                'slug' => 'djinsova-sorochka-z-korotkym-rukavom',
-                'description' => '',
-                'sort_order' => 8,
-            ]);
-            Category::create([
-                'parent_id' => $parentShortShirts->id,
-                'name' => 'Сорочки 100 % бавовна/льон з коротким рукавом',
-                'slug' => 'sorochky-100-bavovna-lion-z-korotkym-rukavom',
-                'description' => '',
-                'sort_order' => 9,
-            ]);
+        Category::create([
+            'parent_id' => $parentShortShirts->id,
+            'name' => 'Стрейчеві приталені сорочки з коротким рукавом на комір',
+            'slug' => 'strejchevi-pritaleni-sorochky-z-korotkym-rukavom-na-komir',
+            'description' => '',
+            'sort_order' => 1,
+        ]);
+        Category::create([
+            'parent_id' => $parentShortShirts->id,
+            'name' => 'Приталена сорочка з коротким рукавом, стійка',
+            'slug' => 'pritalena-sorochka-z-korotkym-rukavom-stiyka',
+            'description' => '',
+            'sort_order' => 2,
+        ]);
+        Category::create([
+            'parent_id' => $parentShortShirts->id,
+            'name' => 'Сорочка класичного крою з коротким рукавом',
+            'slug' => 'sorochka-klassichnoho-kroju-z-korotkym-rukavom',
+            'description' => '',
+            'sort_order' => 3,
+        ]);
+        Category::create([
+            'parent_id' => $parentShortShirts->id,
+            'name' => 'Сорочка з коротким рукавом БАТАЛ',
+            'slug' => 'sorochka-z-korotkym-rukavom-batal',
+            'description' => '',
+            'sort_order' => 4,
+        ]);
+        Category::create([
+            'parent_id' => $parentShortShirts->id,
+            'name' => 'Супербатальна сорочка з коротким рукавом',
+            'slug' => 'superbatalyna-sorochka-z-korotkym-rukavom',
+            'description' => '',
+            'sort_order' => 5,
+        ]);
+        Category::create([
+            'parent_id' => $parentShortShirts->id,
+            'name' => 'Однотонна, біла та комбінована сорочка з коротким рукавом',
+            'slug' => 'odnotonna-bila-ta-kombinyovana-sorochka-z-korotkym-rukavom',
+            'description' => '',
+            'sort_order' => 6,
+        ]);
+        Category::create([
+            'parent_id' => $parentShortShirts->id,
+            'name' => 'Сорочки у клітинку з коротким рукавом',
+            'slug' => 'sorochky-u-klitnku-z-korotkym-rukavom',
+            'description' => '',
+            'sort_order' => 7,
+        ]);
+        Category::create([
+            'parent_id' => $parentShortShirts->id,
+            'name' => 'Джинсова сорочка з коротким рукавом',
+            'slug' => 'djinsova-sorochka-z-korotkym-rukavom',
+            'description' => '',
+            'sort_order' => 8,
+        ]);
+        Category::create([
+            'parent_id' => $parentShortShirts->id,
+            'name' => 'Сорочки 100 % бавовна/льон з коротким рукавом',
+            'slug' => 'sorochky-100-bavovna-lion-z-korotkym-rukavom',
+            'description' => '',
+            'sort_order' => 9,
+        ]);
 
-            Category::create([
-                'parent_id' => $parentKidsShirts->id,
-                'name' => 'Сорочки дитячі з довгим рукавом',
-                'slug' => 'sorochky-dityachi-z-dovhym-rukavom',
-                'description' => '',
-                'sort_order' => 1,
-            ]);
-            Category::create([
-                'parent_id' => $parentKidsShirts->id,
-                'name' => 'Дитячі сорочки з коротким рукавом',
-                'slug' => 'dityachi-sorochky-z-korotkym-rukavom',
-                'description' => '',
-                'sort_order' => 2,
-            ]);
-            Category::create([
-                'parent_id' => $parentKidsShirts->id,
-                'name' => 'Теплі дитячі сорочки',
-                'slug' => 'tepli-dityachi-sorochky',
-                'description' => '',
-                'sort_order' => 3,
-            ]);
+        Category::create([
+            'parent_id' => $parentKidsShirts->id,
+            'name' => 'Сорочки дитячі з довгим рукавом',
+            'slug' => 'sorochky-dityachi-z-dovhym-rukavom',
+            'description' => '',
+            'sort_order' => 1,
+        ]);
+        Category::create([
+            'parent_id' => $parentKidsShirts->id,
+            'name' => 'Дитячі сорочки з коротким рукавом',
+            'slug' => 'dityachi-sorochky-z-korotkym-rukavom',
+            'description' => '',
+            'sort_order' => 2,
+        ]);
+        Category::create([
+            'parent_id' => $parentKidsShirts->id,
+            'name' => 'Теплі дитячі сорочки',
+            'slug' => 'tepli-dityachi-sorochky',
+            'description' => '',
+            'sort_order' => 3,
+        ]);
 
-            Category::create([
-                'parent_id' => $parentTeplaShirts->id,
-                'name' => 'Тепла сорочка приталеного крою',
-                'slug' => 'tepla-sorochka-pritalenogo-kroju',
-                'description' => '',
-                'sort_order' => 1,
-            ]);
-            Category::create([
-                'parent_id' => $parentTeplaShirts->id,
-                'name' => 'Тепла сорочка класичного крою',
-                'slug' => 'tepla-sorochka-klassichnoho-kroju',
-                'description' => '',
-                'sort_order' => 2,
-            ]);
-            Category::create([
-                'parent_id' => $parentTeplaShirts->id,
-                'name' => 'Тепла байкова сорочка',
-                'slug' => 'tepla-bajkova-sorochka',
-                'description' => '',
-                'sort_order' => 3,
-            ]);
-            Category::create([
-                'parent_id' => $parentTeplaShirts->id,
-                'name' => 'Тепла батальна сорочка',
-                'slug' => 'tepla-batalyna-sorochka',
-                'description' => '',
-                'sort_order' => 4,
-            ]);
-            Category::create([
-                'parent_id' => $parentTeplaShirts->id,
-                'name' => 'Тепла вельветова сорочка',
-                'slug' => 'tepla-velmetova-sorochka',
-                'description' => '',
-                'sort_order' => 5,
-            ]);
-            Category::create([
-                'parent_id' => $parentTeplaShirts->id,
-                'name' => 'Флісові сорочки класичного крою',
-                'slug' => 'flisovy-sorochky-klassichnoho-kroju',
-                'description' => '',
-                'sort_order' => 6,
-            ]);
-            Category::create([
-                'parent_id' => $parentTeplaShirts->id,
-                'name' => 'Флісові сорочки приталеного крою',
-                'slug' => 'flisovy-sorochky-pritalenogo-kroju',
-                'description' => '',
-                'sort_order' => 7,
-            ]);
-            Category::create([
-                'parent_id' => $parentTeplaShirts->id,
-                'name' => 'Теплі чоловічі сорочки з хутром',
-                'slug' => 'tepli-cholovichi-sorochky-z-khutrom',
-                'description' => '',
-                'sort_order' => 8,
-            ]);
+        Category::create([
+            'parent_id' => $parentTeplaShirts->id,
+            'name' => 'Тепла сорочка приталеного крою',
+            'slug' => 'tepla-sorochka-pritalenogo-kroju',
+            'description' => '',
+            'sort_order' => 1,
+        ]);
+        Category::create([
+            'parent_id' => $parentTeplaShirts->id,
+            'name' => 'Тепла сорочка класичного крою',
+            'slug' => 'tepla-sorochka-klassichnoho-kroju',
+            'description' => '',
+            'sort_order' => 2,
+        ]);
+        Category::create([
+            'parent_id' => $parentTeplaShirts->id,
+            'name' => 'Тепла байкова сорочка',
+            'slug' => 'tepla-bajkova-sorochka',
+            'description' => '',
+            'sort_order' => 3,
+        ]);
+        Category::create([
+            'parent_id' => $parentTeplaShirts->id,
+            'name' => 'Тепла батальна сорочка',
+            'slug' => 'tepla-batalyna-sorochka',
+            'description' => '',
+            'sort_order' => 4,
+        ]);
+        Category::create([
+            'parent_id' => $parentTeplaShirts->id,
+            'name' => 'Тепла вельветова сорочка',
+            'slug' => 'tepla-velmetova-sorochka',
+            'description' => '',
+            'sort_order' => 5,
+        ]);
+        Category::create([
+            'parent_id' => $parentTeplaShirts->id,
+            'name' => 'Флісові сорочки класичного крою',
+            'slug' => 'flisovy-sorochky-klassichnoho-kroju',
+            'description' => '',
+            'sort_order' => 6,
+        ]);
+        Category::create([
+            'parent_id' => $parentTeplaShirts->id,
+            'name' => 'Флісові сорочки приталеного крою',
+            'slug' => 'flisovy-sorochky-pritalenogo-kroju',
+            'description' => '',
+            'sort_order' => 7,
+        ]);
+        Category::create([
+            'parent_id' => $parentTeplaShirts->id,
+            'name' => 'Теплі чоловічі сорочки з хутром',
+            'slug' => 'tepli-cholovichi-sorochky-z-khutrom',
+            'description' => '',
+            'sort_order' => 8,
+        ]);
 
         Category::create([
             'parent_id' => $parentSweatshirts->id,

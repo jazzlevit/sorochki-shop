@@ -35,7 +35,7 @@ class Order extends Model
 
     public function getTotalFormattedAttribute(): string
     {
-        return number_format($this->total / 100, 2) . ' UAH';
+        return number_format($this->total / 100, 2).' UAH';
     }
 
     public function getStatusColorAttribute(): string

@@ -110,8 +110,8 @@ export default function ShopLayout({ children }) {
 
                         {/* Logo */}
                         <Link href="/" className="flex items-center gap-2 flex-shrink-0">
-                            <span className="text-2xl font-bold text-gray-900 tracking-tight">Rubashki</span>
-                            <span className="text-2xl font-light text-amber-500">Shop</span>
+                            <span className="text-2xl font-bold text-gray-900 tracking-tight">Сорочки</span>
+                            <span className="text-2xl font-light text-amber-500">ОПТ</span>
                         </Link>
 
                         {/* Desktop nav */}

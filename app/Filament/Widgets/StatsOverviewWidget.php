@@ -2,6 +2,7 @@
 
 namespace App\Filament\Widgets;
 
+use App\Filament\Resources\ProductResource;
 use App\Models\Order;
 use App\Models\Product;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
@@ -32,7 +33,8 @@ class StatsOverviewWidget extends BaseWidget
             Stat::make('Мало на складі', $lowStockCount)
                 ->description('Продуктів із залишком ≤ 5 шт')
                 ->color($lowStockCount > 0 ? 'danger' : 'success')
-                ->icon('heroicon-o-exclamation-triangle'),
+                ->icon('heroicon-o-exclamation-triangle')
+                ->url(ProductResource::getUrl('index', ['tableFilters' => ['low_stock' => ['isActive' => true]]])),
         ];
     }
 }

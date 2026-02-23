@@ -76,17 +76,7 @@ Use these credentials to log in to both the storefront (`/login`) and the admin 
 
 Only users with `is_admin = true` can access the Filament admin panel at `/admin`.
 
-**Creating a new admin user:**
-
-```bash
-# Interactive mode (recommended)
-php artisan user:create-admin
-
-# With arguments
-php artisan user:create-admin admin@example.com SecurePassword123
-```
-
-**Granting admin access to an existing user:**
+**Granting admin access to a user in production:**
 
 ```bash
 php artisan user:make-admin test@example.com

@@ -122,6 +122,12 @@ class CategoryResource extends Resource
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Активність'),
 
+                Tables\Filters\SelectFilter::make('parent_id')
+                    ->label('Батьківська категорія')
+                    ->options(fn () => Category::whereNull('parent_id')->pluck('name', 'id'))
+                    ->placeholder('Всі батьківські')
+                    ->searchable(),
+
                 Tables\Filters\Filter::make('top_level')
                     ->label('Тільки верхній рівень')
                     ->query(fn ($query) => $query->whereNull('parent_id')),

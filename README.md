@@ -63,7 +63,7 @@ The app is available at `http://localhost:8000`.
 
 ### Default Credentials
 
-The seeder creates a test user:
+The seeder creates a test user with admin access:
 
 | Field | Value |
 |---|---|
@@ -71,6 +71,28 @@ The seeder creates a test user:
 | Password | `password` |
 
 Use these credentials to log in to both the storefront (`/login`) and the admin panel (`/admin`).
+
+### Admin Access Control
+
+Only users with `is_admin = true` can access the Filament admin panel at `/admin`.
+
+**Granting admin access to a user in production:**
+
+```bash
+php artisan user:make-admin test@example.com
+```
+
+**Revoking admin access:**
+
+```bash
+php artisan user:revoke-admin test@example.com
+```
+
+**Or update directly in the database:**
+
+```sql
+UPDATE users SET is_admin = 1 WHERE email = 'test@example.com';
+```
 
 ---
 

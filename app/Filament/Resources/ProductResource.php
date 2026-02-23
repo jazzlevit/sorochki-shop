@@ -105,12 +105,28 @@ class ProductResource extends Resource
                                 Forms\Components\CheckboxList::make('sizes')
                                     ->label('Розміри')
                                     ->options([
-                                        'XS' => 'XS',
-                                        'S' => 'S',
-                                        'M' => 'M',
-                                        'L' => 'L',
-                                        'XL' => 'XL',
-                                        'XXL' => 'XXL',
+                                        'XS-L' => 'XS-L',
+
+                                        'S-2XL' => 'S-2XL',
+                                        'S-3XL' => 'S-3XL',
+
+                                        'M-2XL' => 'M-2XL',
+                                        'M-3XL' => 'M-3XL',
+                                        'M-4XL' => 'M-4XL',
+
+                                        'L-3XL' => 'L-3XL',
+
+                                        'XL-5XL' => 'XL-5XL',
+                                        'XL-6XL' => 'XL-6XL',
+
+                                        '2XL-6XL' => '2XL-6XL',
+                                        '3XL-5XL' => '3XL-5XL',
+                                        '3XL-6XL' => '3XL-6XL',
+                                        '4XL-7XL' => '4XL-7XL',
+                                        '6XL-10XL' => '6XL-10XL',
+
+                                        '39-46p' => '39-46p',
+                                        '47-52p' => '47-52p',
                                     ])
                                     ->columns(6),
 

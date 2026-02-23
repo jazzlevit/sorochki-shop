@@ -12,6 +12,13 @@ class EditCharacteristic extends EditRecord
 
     protected function getHeaderActions(): array
     {
-        return [Actions\DeleteAction::make()];
+        return [
+            Actions\Action::make('back')
+                ->label('Назад')
+                ->icon('heroicon-o-arrow-left')
+                ->color('gray')
+                ->url(static::getResource()::getUrl('index')),
+            Actions\DeleteAction::make(),
+        ];
     }
 }

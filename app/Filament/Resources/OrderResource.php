@@ -16,7 +16,7 @@ class OrderResource extends Resource
 {
     protected static ?string $model = Order::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-shopping-cart';
+    protected static ?string $navigationIcon = 'heroicon-s-shopping-cart';
 
     protected static ?string $navigationLabel = 'Замовлення';
 
@@ -24,7 +24,7 @@ class OrderResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Замовлення';
 
-    protected static ?int $navigationSort = 3;
+    protected static ?int $navigationSort = 4;
 
     public static function form(Form $form): Form
     {

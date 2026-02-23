@@ -23,7 +23,7 @@ class CharacteristicResource extends Resource
 
     protected static ?string $pluralModelLabel = 'Характеристики';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 3;
 
     // Fixed characteristic keys from the spec
     public const KEYS = [
